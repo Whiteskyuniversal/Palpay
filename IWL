@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مولد كود QR - PalPay</title>
+    <!-- استدعاء مكتبة توليد الـ QR الشهيرة سريعة الاستجابة -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f4f6f9;
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+        .container {
+            background: #ffffff;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            width: 100%;
+            max-width: 400px;
+            text-align: center;
+        }
+        h2 {
+            color: #0056b3;
+            margin-bottom: 20px;
+        }
+        .form-group {
+            margin-bottom: 15px;
+            text-align: right;
+        }
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+            color: #333;
+        }
+        input {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            box-sizing: border-box;
+            font-size: 16px;
+        }
+        button {
+            width: 100%;
+            padding: 12px;
+            background-color: #0056b3;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 16px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: background 0.3s;
+        }
+        button:hover {
+            background-color: #004085;
+        }
+        #qrcode-container {
+            margin-top: 25px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+        #qrcode {
+            padding: 10px;
+            background: #fff;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+        }
+        .hint {
+            font-size: 12px;
+            color: #666;
+            margin-top: 5px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>مولد QR لـ PalPay</h2>
+    
+    <div class="form-group">
+        <label for="phone">رقم الهاتف:</label>
+        <input type="text" id="phone" placeholder="مثال: 0598681205" value="0598681205">
+    </div>
+    
+    <div class="form-group">
+        <label for="nationalId">رقم الهوية:</label>
+        <input type="text" id="nationalId" placeholder="مثال: 905313086" value="905313086">
+    </div>
+    
+    <div class="form-group">
+        <label for="amount">المبلغ (شيكل):</label>
+        <input type="number" id="amount" placeholder="مثال: 5000" value="5000">
+    </div>
+    
+    <button onclick="generatePalPayQR()">توليد كود QR</button>
+    
+    <div id="qrcode-container">
+        <div id="qrcode"></div>
+        <p class="hint" id="qr-text"></p>
+    </div>
+</div>
+
+<script>
+    function generatePalPayQR() {
+        // تنظيف المكان القديم للـ QR إن وجد
+        document.getElementById("qrcode").innerHTML = "";
+        
+        // جلب القيم المدخلة
+        const phone = document.getElementById("phone").value.trim();
+        const nationalId = document.getElementById("nationalId").value.trim();
+        const amount = document.getElementById("amount").value.trim();
+        
+        // التحقق من إدخال البيانات الأساسية
+        if (!phone || !nationalId || !amount) {
+            alert("الرجاء ملء جميع الحقول المطلوبة");
+            return;
+        }
+        
+        // تركيب النص البرمجي المشفر داخل الـ QR 
+        // الصيغة القياسية: phone|nationalId|amount
+        const qrData = ${phone}|${nationalId}|${amount};
+        
+        // إظهار النص المركب أسفل الكود للمراجعة
+        document.getElementById("qr-text").innerText = "البيانات المدمجة: " + qrData;
+        
+        // توليد كود الـ QR
+        new QRCode(document.getElementById("qrcode"), {
+            text: qrData,
+            width: 200,
+            height: 200,
+            colorDark : "#000000",
+            colorLight : "#ffffff",
+            correctLevel : QRCode.CorrectLevel.H
+        });
+    }
+
+    // توليد كود تلقائي عند فتح الصفحة بناءً على الأمثلة
+    window.onload = generatePalPayQR;
+</script>
+
+</body>
+</html>
