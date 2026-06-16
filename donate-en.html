@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>IWL – Initiators Without Limits | Donate</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<script src="https://checkout.lahza.io/checkout.js"></script>
+
+<style>
+body{font-family:Arial;background:#eef2f3;margin:0}
+.card{
+max-width:520px;margin:40px auto;background:#fff;
+padding:25px;border-radius:14px;
+box-shadow:0 10px 25px rgba(0,0,0,.1);text-align:center}
+select,input,button{width:100%;padding:12px;margin-top:10px}
+button{background:#1e8449;color:#fff;border:none;border-radius:8px}
+</style>
+</head>
+
+<body>
+<div class="card">
+<img src="logo.jpg" style="max-width:160px">
+
+<h2>Donate Now</h2>
+
+<input id="amount" type="number" value="10" placeholder="Amount">
+
+<select id="currency">
+<option value="USD">USD</option>
+<option value="ILS">ILS</option>
+<option value="JOD">JOD</option>
+</select>
+
+<button class="donate-btn" onclick="donateCard()">
+💳 تبرع بالبطاقة
+</button>
+
+<p><a href="https://www.paypal.me/diyasarhan" target="_blank">PayPal</a></p>
+
+<p>
+USDT (TRC20)<br>
+<small>TWTFy7ZQZFWGiUEhogGzZHTQp9mAYmbzoX</small>
+</p>
+
+<p>
+Bank of Palestine (USD)<br>
+<small>PS54PALS045105626900013000000</small>
+</p>
+
+</div>
+
+<script>
+function payWithLahza() {
+  LahzaCheckout.open({
+    key: "pk_test_qN6jwvF60fLf3tbtEDup45UUjLUDprH8I",
+    amount: 10,
+    currency: "USD",
+    name: "Initiators Without Limits",
+    description: "Donation",
+    callback_url: "thankyou.html"
+  });
+}
+</script>
+ <script src="assets.donate.js"></script>
+</body>
+</html>
